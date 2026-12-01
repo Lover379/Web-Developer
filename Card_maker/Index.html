@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Конструктор визиток</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Левая панель настроек -->
+    <div class="settings">
+
+        <h2>Конструктор визиток</h2>
+
+        <!-- Организация -->
+        <div class="field">
+            <label for="company">Наименование организации</label>
+            <input
+                type="text"
+                id="company"
+                value='ООО "Ориентир"'
+            >
+        </div>
+
+        <!-- ФИО -->
+        <div class="field name-field">
+
+            <label for="name">Фамилия, имя, отчество</label>
+
+            <div class="control-row">
+
+                <input
+                    type="text"
+                    id="name"
+                    value="Фёдоров Иван Семенович"
+                >
+
+                <div class="align-buttons" data-target="nameAlign">
+
+                    <button type="button" data-align="left" title="По левому краю">
+                        <span class="align-icon left"></span>
+                    </button>
+
+                    <button type="button" data-align="center" title="По центру">
+                        <span class="align-icon center"></span>
+                    </button>
+
+                    <button type="button" data-align="right" title="По правому краю">
+                        <span class="align-icon right"></span>
+                    </button>
+
+                </div>
+
+                <div class="size-buttons" data-target="nameSize">
+                    <button type="button" data-size="24">24px</button>
+                    <button type="button" data-size="26" class="selected">26px</button>
+                    <button type="button" data-size="28">28px</button>
+                </div>
+
+            </div>
+
+            <div class="color-palette" data-target="nameColor">
+
+                <button type="button" class="color active" data-color="#111111"
+                    style="--color: #111111"></button>
+
+                <button type="button" class="color" data-color="#2584f4"
+                    style="--color: #2584f4"></button>
+
+                <button type="button" class="color" data-color="#ed3150"
+                    style="--color: #ed3150"></button>
+
+                <button type="button" class="color" data-color="#078b22"
+                    style="--color: #078b22"></button>
+
+                <button type="button" class="color" data-color="#e6a400"
+                    style="--color: #e6a400"></button>
+
+                <button type="button" class="color" data-color="#d000d0"
+                    style="--color: #d000d0"></button>
+
+            </div>
+
+        </div>
+
+        <!-- Должность -->
+        <div class="field position-field">
+
+            <label for="position">Должность</label>
+
+            <div class="control-row">
+
+                <input
+                    type="text"
+                    id="position"
+                    value="Менеджер по развитию"
+                >
+
+                <div class="align-buttons" data-target="positionAlign">
+
+                    <button type="button" data-align="left" title="По левому краю">
+                        <span class="align-icon left"></span>
+                    </button>
+
+                    <button type="button" data-align="center" title="По центру">
+                        <span class="align-icon center"></span>
+                    </button>
+
+                    <button type="button" data-align="right" title="По правому краю">
+                        <span class="align-icon right"></span>
+                    </button>
+
+                </div>
+
+                <div class="size-buttons" data-target="positionSize">
+                    <button type="button" data-size="14">14px</button>
+                    <button type="button" data-size="16" class="selected">16px</button>
+                    <button type="button" data-size="18">18px</button>
+                </div>
+
+            </div>
+
+            <div class="color-palette" data-target="positionColor">
+
+                <button type="button" class="color active" data-color="#333333"
+                    style="--color: #333333"></button>
+
+                <button type="button" class="color" data-color="#555555"
+                    style="--color: #555555"></button>
+
+                <button type="button" class="color" data-color="#777777"
+                    style="--color: #777777"></button>
+
+                <button type="button" class="color" data-color="#999999"
+                    style="--color: #999999"></button>
+
+                <button type="button" class="color" data-color="#bbbbbb"
+                    style="--color: #bbbbbb"></button>
+
+                <button type="button" class="color" data-color="#dddddd"
+                    style="--color: #dddddd"></button>
+
+            </div>
+
+        </div>
+
+        <!-- Телефоны -->
+        <div class="field phone-field">
+
+            <label>Телефон</label>
+
+            <div id="phones">
+
+                <input
+                    type="text"
+                    class="phone"
+                    value="8 (999) 123-45-67"
+                >
+
+            </div>
+
+            <button type="button" id="addPhone" class="add-button">
+                <span class="plus-icon">+</span>
+                Добавить еще один телефон
+            </button>
+
+        </div>
+
+        <!-- E-mail -->
+        <div class="field contact-field">
+
+            <label for="email">E-mail</label>
+
+            <div class="contact-row">
+
+                <input
+                    type="email"
+                    id="email"
+                    value="fedorov.is@orientir.org"
+                >
+
+                <label class="checkbox">
+                    <input type="checkbox" id="showEmail" checked>
+                    <span>Отображать</span>
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Адрес -->
+        <div class="field contact-field">
+
+            <label for="address">Адрес</label>
+
+            <div class="contact-row">
+
+                <input
+                    type="text"
+                    id="address"
+                    value="Иркутск, Байкальская, 421, оф. 12"
+                >
+
+                <label class="checkbox">
+                    <input type="checkbox" id="showAddress" checked>
+                    <span>Отображать</span>
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Применение настроек -->
+        <button type="button" id="apply">
+            Применить
+        </button>
+
+    </div>
+
+    <!-- Правая часть с визиткой -->
+    <div class="preview">
+
+        <div class="business-card" id="businessCard">
+
+            <div id="cardCompany">
+                ООО "Ориентир"
+            </div>
+
+            <h1 id="cardName">
+                Фёдоров Иван Семенович
+            </h1>
+
+            <p id="cardPosition">
+                Менеджер по развитию
+            </p>
+
+            <div class="contacts">
+
+                <div id="cardPhones">
+                    8 (999) 123-45-67
+                </div>
+
+                <div id="cardEmail">
+                    fedorov.is@orientir.org
+                </div>
+
+                <div id="cardAddress">
+                    Иркутск, Байкальская, 421, оф. 12
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
