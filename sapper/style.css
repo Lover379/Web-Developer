@@ -1,0 +1,145 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8eef3;
+    color: #172f40;
+    font-family: Arial, sans-serif;
+}
+
+.game {
+    width: 540px;
+    max-width: 95%;
+    padding: 25px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #667785;
+    font-size: 13px;
+}
+
+.info-item strong {
+    color: #172f40;
+    font-size: 20px;
+}
+
+#status {
+    min-height: 35px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    margin: 0 auto 20px;
+}
+
+.cell {
+    min-width: 0;
+    aspect-ratio: 1;
+    border: 1px solid #929292;
+    border-radius: 4px;
+    background: #b8b8b8;
+    color: #172f40;
+    font-size: clamp(11px, 3vw, 18px);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cell:hover:not(.open) {
+    background: #a4b7c5;
+}
+
+.cell.open {
+    background: #ffffff;
+    border-color: #cbd4dc;
+    cursor: default;
+}
+
+.cell.mine {
+    background: #f4b4b4;
+}
+
+.cell.flagged {
+    color: #d71920;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #175abc;
+    outline-offset: -2px;
+}
+
+.cell.number-1 {
+    color: #1769d2;
+}
+
+.cell.number-2 {
+    color: #268a40;
+}
+
+.cell.number-3 {
+    color: #d71920;
+}
+
+.cell.number-4 {
+    color: #663399;
+}
+
+#restart {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    background: #287bd5;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background: #1765b9;
+}
+
+
+@media (max-width: 450px) {
+    .game {
+        padding: 15px;
+    }
+
+    #grid {
+        gap: 2px;
+    }
+
+    .controls {
+        font-size: 10px;
+    }
+}
