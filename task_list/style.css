@@ -1,0 +1,256 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 13px;
+}
+
+.app {
+    display: flex;
+    width: 900px;
+    max-width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    position: relative;
+}
+
+.tasks-panel {
+    width: 47%;
+    min-height: 100vh;
+    border-right: 2px solid #e5e5e5;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    background-color: #ffffff;
+}
+
+.tasks-header {
+    height: 57px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.tasks-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.create-button {
+    border: none;
+    background: none;
+    color: #555555;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.create-button span {
+    display: inline-block;
+    margin-right: 7px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.tasks-list {
+    width: 100%;
+}
+
+.editor-panel {
+    position: absolute;
+    top: 0;
+    left: 47%;
+    width: 53%;
+    min-height: 100vh;
+    background-color: #fdfdfd;
+    display: flex;
+    justify-content: center;
+}
+
+.task-card {
+    width: 444px;
+    max-width: calc(100% - 30px);
+    min-height: 170px;
+    padding: 22px 24px;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.task-card h2 {
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 6px;
+}
+
+.task-card form > label:not(.priority-label) {
+    display: block;
+    margin-bottom: 5px;
+    color: #666666;
+}
+
+.task-card input[type="text"],
+.task-card textarea {
+    width: 100%;
+    border: 1px solid #cccccc;
+    padding: 4px 6px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.task-card input[type="text"]:focus,
+.task-card textarea:focus {
+    border-color: #4285e8;
+}
+
+.task-card textarea {
+    height: 55px;
+    resize: vertical;
+    margin-top: 5px;
+}
+
+.priority-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: #666666;
+    cursor: pointer;
+}
+
+.priority-label input {
+    width: 14px;
+    height: 14px;
+}
+
+.lightning {
+    color: #d71920;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.save-button,
+.cancel-button {
+    min-width: 100px;
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.save-button {
+    background-color: #378be5;
+    border: 1px solid #287bd5;
+    color: white;
+}
+
+.save-button:hover {
+    background-color: #2678d1;
+}
+
+.cancel-button {
+    background-color: white;
+    border: 1px solid #aaaaaa;
+    color: #555555;
+}
+
+.cancel-button:hover {
+    background-color: #f2f2f2;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .app {
+        display: block;
+    }
+
+    .tasks-panel {
+        width: 100%;
+    }
+
+    .editor-panel {
+        left: 0;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        z-index: 2;
+    }
+
+    .task-card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+.task-item {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    border-bottom: 1px solid #eeeeee;
+    gap: 12px;
+}
+
+.task-item:hover {
+    background-color: #f8f8f8;
+}
+
+.task-checkbox {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.task-priority {
+    width: 12px;
+    color: #d71920;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.task-title {
+    flex: 1;
+    font-size: 12px;
+}
+
+.task-item.completed .task-title {
+    color: #aaaaaa;
+    text-decoration: line-through;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-actions button {
+    border: none;
+    background: none;
+    font-size: 19px;
+    color: #777777;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.task-actions button:hover {
+    color: #222222;
+}

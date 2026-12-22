@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <!-- Левая часть: список задач -->
+        <section class="tasks-panel">
+
+            <header class="tasks-header">
+                <h2>Список задач</h2>
+
+                <button id="createButton" class="create-button">
+                    <span>✚</span> Добавить
+                </button>
+            </header>
+
+            <!-- Здесь JavaScript будет создавать задачи -->
+            <div id="tasksList" class="tasks-list">
+            </div>
+
+        </section>
+
+        <!-- Правая часть: карточка задачи -->
+        <section class="editor-panel">
+
+            <div id="taskCard" class="task-card hidden">
+
+                <h2>Карточка задачи</h2>
+
+                <form id="taskForm">
+
+                    <input type="hidden" id="taskId">
+
+                    <label for="taskTitle">Задача</label>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Название задачи"
+                        required
+                    >
+
+                    <label for="taskDescription">
+                        Описание задачи
+                    </label>
+
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Описание задачи"
+                    ></textarea>
+
+                    <label class="priority-label">
+                        <input type="checkbox" id="taskPriority">
+                        Высокий приоритет
+                        <span class="lightning">ϟ</span>
+                    </label>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="save-button">
+                            Сохранить
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelButton"
+                            class="cancel-button"
+                        >
+                            Отменить
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
